@@ -1,0 +1,694 @@
+
+<h2 class="sr-only">Spot a Pet interactive research dashboard covering product blueprint, UI/UX specification, security framework, and research architecture.</h2>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --sap-cream:#FFF8F0;--sap-orange:#E8652A;--sap-orange-light:#F5A87A;--sap-dark:#1A1208;
+    --sap-teal:#0F6E56;--sap-teal-light:#5DCAA5;--sap-purple:#534AB7;--sap-amber:#BA7517;
+    --sap-red:#A32D2D;--sap-green:#3B6D11;--sap-gray:#5F5E5A;--sap-border:rgba(26,18,8,0.12);
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--sap-cream);color:var(--sap-dark);min-height:100vh}
+  .hero{background:var(--sap-dark);padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
+  .hero-paw{position:absolute;right:-20px;top:-20px;opacity:0.07;font-size:180px;transform:rotate(20deg)}
+  .hero-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sap-orange-light);font-weight:500;margin-bottom:0.5rem}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:2.4rem;color:#fff;line-height:1.1;margin-bottom:0.5rem}
+  .hero-sub{font-size:14px;color:rgba(255,255,255,0.55);max-width:420px;line-height:1.6}
+  .hero-badges{display:flex;gap:8px;margin-top:1.2rem;flex-wrap:wrap}
+  .hbadge{background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:11px;padding:4px 10px;border-radius:20px;font-weight:400}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--sap-border);background:#fff;overflow-x:auto;scrollbar-width:none}
+  .tab{padding:0.85rem 1.25rem;font-size:13px;font-weight:500;color:var(--sap-gray);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s;border:none;background:none;font-family:inherit}
+  .tab.active{color:var(--sap-orange);border-bottom:2px solid var(--sap-orange)}
+  .tab:hover:not(.active){color:var(--sap-dark);background:rgba(0,0,0,0.02)}
+  .pane{display:none;padding:1.5rem}
+  .pane.active{display:block}
+  .section-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sap-orange);font-weight:500;margin-bottom:1rem}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+  .card{background:#fff;border:0.5px solid var(--sap-border);border-radius:12px;padding:1.25rem}
+  .card-sm{background:#fff;border:0.5px solid var(--sap-border);border-radius:10px;padding:1rem}
+  .metric-val{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--sap-dark);line-height:1}
+  .metric-label{font-size:12px;color:var(--sap-gray);margin-top:4px}
+  .metric-accent{font-size:11px;font-weight:500;margin-top:6px}
+  .accent-green{color:var(--sap-teal)}
+  .accent-orange{color:var(--sap-orange)}
+  .accent-purple{color:var(--sap-purple)}
+  .accent-red{color:var(--sap-red)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .bar-label{font-size:12px;color:var(--sap-dark);min-width:110px}
+  .bar-track{flex:1;height:8px;background:rgba(26,18,8,0.07);border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:4px;transition:width 0.8s cubic-bezier(.4,0,.2,1)}
+  .bar-val{font-size:11px;color:var(--sap-gray);min-width:30px;text-align:right}
+  .pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+  .pill-orange{background:#FAEEDA;color:#854F0B}
+  .pill-teal{background:#E1F5EE;color:#0F6E56}
+  .pill-purple{background:#EEEDFE;color:#3C3489}
+  .pill-red{background:#FCEBEB;color:#A32D2D}
+  .pill-gray{background:#F1EFE8;color:#5F5E5A}
+  .pill-green{background:#EAF3DE;color:#3B6D11}
+  .timeline-step{display:flex;gap:14px;margin-bottom:0}
+  .tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:2px}
+  .tl-line{width:2px;background:var(--sap-border);margin:4px 0 4px 13px;min-height:24px}
+  .tl-content h4{font-size:13px;font-weight:500;margin-bottom:2px}
+  .tl-content p{font-size:12px;color:var(--sap-gray);line-height:1.5}
+  .risk-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--sap-border)}
+  .risk-row:last-child{border-bottom:none}
+  .risk-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .risk-body h4{font-size:13px;font-weight:500;margin-bottom:3px}
+  .risk-body p{font-size:12px;color:var(--sap-gray);line-height:1.5}
+  .donut-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+  .feature-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--sap-border)}
+  .feature-row:last-child{border-bottom:none}
+  .feature-check{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+  .progress-arc{transition:stroke-dashoffset 1s ease}
+  .roadmap-phase{border-left:3px solid var(--sap-border);padding-left:1rem;margin-bottom:1rem}
+  .roadmap-phase.mvp{border-color:var(--sap-orange)}
+  .roadmap-phase.growth{border-color:var(--sap-teal)}
+  .roadmap-phase.advanced{border-color:var(--sap-purple)}
+  .segment-card{border-radius:10px;padding:1rem;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.2s}
+  .segment-card:hover{transform:translateY(-2px)}
+  .seg-icon{font-size:1.6rem;margin-bottom:0.5rem}
+  .seg-title{font-size:13px;font-weight:500;margin-bottom:4px}
+  .seg-desc{font-size:11px;opacity:0.75;line-height:1.4}
+  .radar-wrap{display:flex;justify-content:center;padding:1rem 0}
+  .score-ring{position:relative;display:inline-flex;align-items:center;justify-content:center}
+  .score-center{position:absolute;text-align:center}
+  .score-num{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--sap-dark)}
+  .score-sub{font-size:10px;color:var(--sap-gray)}
+  .compliance-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--sap-border)}
+  .compliance-row:last-child{border-bottom:none}
+  .c-status{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .c-body{flex:1}
+  .c-name{font-size:13px;font-weight:500}
+  .c-detail{font-size:11px;color:var(--sap-gray)}
+  .gamify-bar{height:6px;border-radius:3px;background:rgba(26,18,8,0.07);overflow:hidden;margin-top:6px}
+  .gamify-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--sap-orange),var(--sap-teal));transition:width 1s ease}
+  .insight-box{background:linear-gradient(135deg,#FFF8F0,#E1F5EE);border:0.5px solid rgba(15,110,86,0.2);border-radius:10px;padding:1rem}
+  .insight-box p{font-size:12px;color:var(--sap-dark);line-height:1.6}
+  .big-num{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--sap-orange);line-height:1}
+  @media(max-width:600px){
+    .grid2,.grid3,.grid4{grid-template-columns:1fr}
+    .hero h1{font-size:1.8rem}
+  }
+</style>
+
+<div class="hero">
+  <div class="hero-paw">🐾</div>
+  <div class="hero-tag">Research Dashboard · April 2026</div>
+  <h1>Spot a Pet</h1>
+  <p class="hero-sub">A community-powered lost and found pet recovery platform. Explore the full research architecture, product blueprint, UX model, and compliance framework.</p>
+  <div class="hero-badges">
+    <span class="hbadge">Product Blueprint</span>
+    <span class="hbadge">UI/UX Specification</span>
+    <span class="hbadge">Security &amp; Privacy</span>
+    <span class="hbadge">Research Architecture</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPane('overview')">Overview</button>
+  <button class="tab" onclick="showPane('product')">Product</button>
+  <button class="tab" onclick="showPane('ux')">UI/UX</button>
+  <button class="tab" onclick="showPane('security')">Security</button>
+  <button class="tab" onclick="showPane('research')">Research</button>
+  <button class="tab" onclick="showPane('roadmap')">Roadmap</button>
+</div>
+
+<div id="pane-overview" class="pane active">
+  <div class="section-label">At a glance</div>
+  <div class="grid4" style="margin-bottom:1.25rem">
+    <div class="card-sm">
+      <div class="metric-val">4</div>
+      <div class="metric-label">User segments</div>
+      <div class="metric-accent accent-orange">Owners · Finders · Shelters · Partners</div>
+    </div>
+    <div class="card-sm">
+      <div class="metric-val">6</div>
+      <div class="metric-label">MVP features</div>
+      <div class="metric-accent accent-green">Launch-ready scope</div>
+    </div>
+    <div class="card-sm">
+      <div class="metric-val">5</div>
+      <div class="metric-label">Success metrics</div>
+      <div class="metric-accent accent-purple">Tracked from day one</div>
+    </div>
+    <div class="card-sm">
+      <div class="metric-val">3</div>
+      <div class="metric-label">Roadmap phases</div>
+      <div class="metric-accent" style="color:var(--sap-amber)">MVP → Growth → Advanced</div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:1.25rem">
+    <div class="card">
+      <div class="section-label">Core workflow</div>
+      <div>
+        <div class="timeline-step">
+          <div><div class="tl-dot" style="background:#FFF8F0;border:2px solid var(--sap-orange);color:var(--sap-orange)">1</div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Create pet profile</h4><p>Photos, descriptors, microchip notes, emergency contacts</p></div>
+        </div>
+        <div class="timeline-step">
+          <div><div class="tl-dot" style="background:#FFF8F0;border:2px solid var(--sap-orange);color:var(--sap-orange)">2</div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Publish lost-pet report</h4><p>Location, timing, visual identifiers, contact preferences</p></div>
+        </div>
+        <div class="timeline-step">
+          <div><div class="tl-dot" style="background:#FFF8F0;border:2px solid var(--sap-orange);color:var(--sap-orange)">3</div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Community alerts dispatched</h4><p>Nearby users &amp; partners notified by location &amp; pet category</p></div>
+        </div>
+        <div class="timeline-step">
+          <div><div class="tl-dot" style="background:#FFF8F0;border:2px solid var(--sap-orange);color:var(--sap-orange)">4</div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Sighting submitted</h4><p>Community member files a found-pet or sighting report</p></div>
+        </div>
+        <div class="timeline-step">
+          <div><div class="tl-dot" style="background:var(--sap-teal);color:#fff">5</div></div>
+          <div class="tl-content"><h4>Recovery coordinated</h4><p>Owner compares reports, confirms details, reunites</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Strategic pillars</div>
+      <div style="margin-bottom:1rem">
+        <div class="bar-row"><span class="bar-label">Trust &amp; safety</span><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--sap-orange)"></div></div><span class="bar-val">95</span></div>
+        <div class="bar-row"><span class="bar-label">Usability</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--sap-teal)"></div></div><span class="bar-val">90</span></div>
+        <div class="bar-row"><span class="bar-label">Local discovery</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--sap-purple)"></div></div><span class="bar-val">85</span></div>
+        <div class="bar-row"><span class="bar-label">Privacy by design</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--sap-amber)"></div></div><span class="bar-val">88</span></div>
+        <div class="bar-row"><span class="bar-label">Community loop</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--sap-teal-light)"></div></div><span class="bar-val">80</span></div>
+        <div class="bar-row"><span class="bar-label">AI assistance</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--sap-gray)"></div></div><span class="bar-val">40</span></div>
+      </div>
+      <div class="insight-box">
+        <p>AI is positioned as <strong>assistive only</strong> — the product succeeds on trusted workflow, not AI-first features. Growth phase unlocks image similarity matching.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Product thesis</div>
+    <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap">
+      <div class="big-num">MVP</div>
+      <div style="flex:1;min-width:200px">
+        <p style="font-size:15px;line-height:1.7;color:var(--sap-dark)">"The strongest first version is not AI-first. It is a <span style="color:var(--sap-orange);font-weight:500">trusted, structured recovery workflow</span> built on pet profiles, map-based visibility, local reporting, and timely alerts."</p>
+        <p style="font-size:12px;color:var(--sap-gray);margin-top:0.5rem">— Spot a Pet Product Blueprint, April 2026</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-product" class="pane">
+  <div class="section-label">Product blueprint</div>
+  <div class="grid2" style="margin-bottom:1.25rem">
+    <div class="card">
+      <div class="section-label">User segments</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+        <div class="segment-card" style="background:#FFF8F0;border:0.5px solid rgba(232,101,42,0.2)">
+          <div class="seg-icon">🏠</div>
+          <div class="seg-title">Pet owner</div>
+          <div class="seg-desc">Fast reporting &amp; visibility. Creates alerts, receives sightings.</div>
+        </div>
+        <div class="segment-card" style="background:#E1F5EE;border:0.5px solid rgba(15,110,86,0.2)">
+          <div class="seg-icon">👁</div>
+          <div class="seg-title">Community finder</div>
+          <div class="seg-desc">Easy reporting &amp; guidance. Submits sightings with location.</div>
+        </div>
+        <div class="segment-card" style="background:#EEEDFE;border:0.5px solid rgba(83,74,183,0.2)">
+          <div class="seg-icon">🏥</div>
+          <div class="seg-title">Shelter / rescue</div>
+          <div class="seg-desc">Coordinated local awareness &amp; reunification support.</div>
+        </div>
+        <div class="segment-card" style="background:#FAEEDA;border:0.5px solid rgba(186,117,23,0.2)">
+          <div class="seg-icon">🤝</div>
+          <div class="seg-title">Partner ecosystem</div>
+          <div class="seg-desc">Vets, pet stores &amp; local services. Future integrations.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">MVP features</div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;color:var(--sap-teal)">✓</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Pet profiles</div><div style="font-size:11px;color:var(--sap-gray)">Improves report quality, reduces alert time</div></div>
+        <span class="pill pill-teal">Utility</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;color:var(--sap-teal)">✓</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Lost-pet reporting</div><div style="font-size:11px;color:var(--sap-gray)">Core trigger for visibility &amp; notifications</div></div>
+        <span class="pill pill-orange">Core</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;color:var(--sap-teal)">✓</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Found / sighting reporting</div><div style="font-size:11px;color:var(--sap-gray)">Community-side response loop</div></div>
+        <span class="pill pill-orange">Core</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;color:var(--sap-teal)">✓</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Map view with filters</div><div style="font-size:11px;color:var(--sap-gray)">Makes local activity actionable</div></div>
+        <span class="pill pill-purple">Discovery</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;color:var(--sap-teal)">✓</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Push alerts</div><div style="font-size:11px;color:var(--sap-gray)">Time-sensitive response enabler</div></div>
+        <span class="pill pill-orange">Engagement</span>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;color:var(--sap-teal)">✓</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Moderation &amp; flagging</div><div style="font-size:11px;color:var(--sap-gray)">Spam, duplicates, unsafe content</div></div>
+        <span class="pill pill-red">Trust</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Success metrics</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;text-align:center">
+      <div>
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#F1EFE8" stroke-width="6"/><circle cx="32" cy="32" r="28" fill="none" stroke="var(--sap-orange)" stroke-width="6" stroke-dasharray="175.9" stroke-dashoffset="35" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="12" font-weight="500" fill="var(--sap-dark)">80%</text></svg>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:4px">Profiles created</div>
+      </div>
+      <div>
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#F1EFE8" stroke-width="6"/><circle cx="32" cy="32" r="28" fill="none" stroke="var(--sap-teal)" stroke-width="6" stroke-dasharray="175.9" stroke-dashoffset="53" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="12" font-weight="500" fill="var(--sap-dark)">70%</text></svg>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:4px">Reports submitted</div>
+      </div>
+      <div>
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#F1EFE8" stroke-width="6"/><circle cx="32" cy="32" r="28" fill="none" stroke="var(--sap-purple)" stroke-width="6" stroke-dasharray="175.9" stroke-dashoffset="88" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="12" font-weight="500" fill="var(--sap-dark)">50%</text></svg>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:4px">Sighting response</div>
+      </div>
+      <div>
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#F1EFE8" stroke-width="6"/><circle cx="32" cy="32" r="28" fill="none" stroke="var(--sap-amber)" stroke-width="6" stroke-dasharray="175.9" stroke-dashoffset="123" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="12" font-weight="500" fill="var(--sap-dark)">30%</text></svg>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:4px">Reunifications</div>
+      </div>
+      <div>
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#F1EFE8" stroke-width="6"/><circle cx="32" cy="32" r="28" fill="none" stroke="var(--sap-teal-light)" stroke-width="6" stroke-dasharray="175.9" stroke-dashoffset="70" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="12" font-weight="500" fill="var(--sap-dark)">60%</text></svg>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:4px">Response speed</div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--sap-gray);text-align:center;margin-top:0.75rem">Target benchmarks for pilot launch phase</p>
+  </div>
+</div>
+
+<div id="pane-ux" class="pane">
+  <div class="section-label">UI/UX specification</div>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="section-label">Information architecture</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.75rem;text-align:center">
+      <div style="padding:1rem;background:#FFF8F0;border-radius:10px;border:0.5px solid rgba(232,101,42,0.2)">
+        <div style="font-size:1.4rem;margin-bottom:0.5rem">🏠</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Home</div>
+        <div style="font-size:10px;color:var(--sap-gray);line-height:1.4">Search, CTAs, active alerts, nearby snapshot</div>
+      </div>
+      <div style="padding:1rem;background:#E1F5EE;border-radius:10px;border:0.5px solid rgba(15,110,86,0.2)">
+        <div style="font-size:1.4rem;margin-bottom:0.5rem">🗺</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Map</div>
+        <div style="font-size:10px;color:var(--sap-gray);line-height:1.4">Pins, filters, pet type chips, case preview</div>
+      </div>
+      <div style="padding:1rem;background:#EEEDFE;border-radius:10px;border:0.5px solid rgba(83,74,183,0.2)">
+        <div style="font-size:1.4rem;margin-bottom:0.5rem">📋</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Report</div>
+        <div style="font-size:10px;color:var(--sap-gray);line-height:1.4">Photo, descriptors, location, contact prefs</div>
+      </div>
+      <div style="padding:1rem;background:#FAEEDA;border-radius:10px;border:0.5px solid rgba(186,117,23,0.2)">
+        <div style="font-size:1.4rem;margin-bottom:0.5rem">📄</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Case detail</div>
+        <div style="font-size:10px;color:var(--sap-gray);line-height:1.4">Status, photos, sightings, safe-contact</div>
+      </div>
+      <div style="padding:1rem;background:#EAF3DE;border-radius:10px;border:0.5px solid rgba(59,109,17,0.2)">
+        <div style="font-size:1.4rem;margin-bottom:0.5rem">👤</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Profile</div>
+        <div style="font-size:10px;color:var(--sap-gray);line-height:1.4">Saved pets, notifications, privacy prefs</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="card">
+      <div class="section-label">Design principles score</div>
+      <div class="bar-row"><span class="bar-label">Cognitive ease</span><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--sap-orange)"></div></div><span class="bar-val">95</span></div>
+      <div class="bar-row"><span class="bar-label">Accessibility</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--sap-teal)"></div></div><span class="bar-val">90</span></div>
+      <div class="bar-row"><span class="bar-label">Speed under pressure</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--sap-purple)"></div></div><span class="bar-val">88</span></div>
+      <div class="bar-row"><span class="bar-label">Trust signals</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--sap-amber)"></div></div><span class="bar-val">92</span></div>
+      <div class="bar-row"><span class="bar-label">Privacy clarity</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--sap-teal-light)"></div></div><span class="bar-val">85</span></div>
+    </div>
+    <div class="card">
+      <div class="section-label">Trust &amp; safety UX moments</div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#FAEEDA">🔒</div>
+        <div class="risk-body"><h4>User worries about privacy</h4><p>Show location-sharing options &amp; explain public vs private</p></div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#E1F5EE">🧭</div>
+        <div class="risk-body"><h4>Finder unsure what to do</h4><p>Safe-contact guidance &amp; simple submission path</p></div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#FCEBEB">💙</div>
+        <div class="risk-body"><h4>Owner overwhelmed</h4><p>Checklists, progress confirmation, visible next steps</p></div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#EEEDFE">🚩</div>
+        <div class="risk-body"><h4>Suspicious community content</h4><p>Flag/report tools &amp; visible moderation language</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Acceptance criteria</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem">
+      <div style="padding:1rem;background:#E1F5EE;border-radius:10px;border:0.5px solid rgba(15,110,86,0.2)">
+        <div style="font-size:1.5rem;font-family:'DM Serif Display',serif;color:var(--sap-teal)">5s</div>
+        <div style="font-size:12px;font-weight:500;margin-top:4px">Primary action identified</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:2px">New user on home screen</div>
+      </div>
+      <div style="padding:1rem;background:#FFF8F0;border-radius:10px;border:0.5px solid rgba(232,101,42,0.2)">
+        <div style="font-size:1.5rem;font-family:'DM Serif Display',serif;color:var(--sap-orange)">No confusion</div>
+        <div style="font-size:12px;font-weight:500;margin-top:4px">Lost-pet report completed</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:2px">Guided short flow</div>
+      </div>
+      <div style="padding:1rem;background:#EEEDFE;border-radius:10px;border:0.5px solid rgba(83,74,183,0.2)">
+        <div style="font-size:1.5rem;font-family:'DM Serif Display',serif;color:var(--sap-purple)">Always on</div>
+        <div style="font-size:12px;font-weight:500;margin-top:4px">Privacy settings legible</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:2px">No legal knowledge needed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-security" class="pane">
+  <div class="section-label">Security, privacy &amp; compliance</div>
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="card">
+      <div class="section-label">Data categories</div>
+      <div class="compliance-row">
+        <div class="c-status" style="background:var(--sap-orange)"></div>
+        <div class="c-body"><div class="c-name">Account data</div><div class="c-detail">Name, email, password, login metadata</div></div>
+        <span class="pill pill-orange">High</span>
+      </div>
+      <div class="compliance-row">
+        <div class="c-status" style="background:var(--sap-teal)"></div>
+        <div class="c-body"><div class="c-name">Pet profile data</div><div class="c-detail">Photos, descriptors, microchip notes</div></div>
+        <span class="pill pill-teal">Medium</span>
+      </div>
+      <div class="compliance-row">
+        <div class="c-status" style="background:var(--sap-purple)"></div>
+        <div class="c-body"><div class="c-name">Case data</div><div class="c-detail">Reports, timestamps, status updates</div></div>
+        <span class="pill pill-purple">Medium</span>
+      </div>
+      <div class="compliance-row">
+        <div class="c-status" style="background:var(--sap-red)"></div>
+        <div class="c-body"><div class="c-name">Location data</div><div class="c-detail">Last-seen, sighting coords, user region</div></div>
+        <span class="pill pill-red">Sensitive</span>
+      </div>
+      <div class="compliance-row">
+        <div class="c-status" style="background:var(--sap-amber)"></div>
+        <div class="c-body"><div class="c-name">Communications</div><div class="c-detail">Notifications, in-app messages, support</div></div>
+        <span class="pill pill-orange">Logged</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">Trust &amp; safety risk register</div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#FCEBEB">⚠</div>
+        <div class="risk-body"><h4>False / malicious reports</h4><p>Mitigation: flagging tools, moderation review, user reputation</p></div>
+        <span class="pill pill-red" style="flex-shrink:0">High</span>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#FAEEDA">📍</div>
+        <div class="risk-body"><h4>Overshared location details</h4><p>Mitigation: precision controls, public/private separation</p></div>
+        <span class="pill pill-orange" style="flex-shrink:0">High</span>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#EEEDFE">🤖</div>
+        <div class="risk-body"><h4>Spam / automated abuse</h4><p>Mitigation: rate limiting, bot checks, abuse monitoring</p></div>
+        <span class="pill pill-purple" style="flex-shrink:0">Med</span>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#E1F5EE">💬</div>
+        <div class="risk-body"><h4>Unsafe contact behaviour</h4><p>Mitigation: guided comms &amp; reporting pathways</p></div>
+        <span class="pill pill-teal" style="flex-shrink:0">Med</span>
+      </div>
+      <div class="risk-row">
+        <div class="risk-icon" style="background:#F1EFE8">🧠</div>
+        <div class="risk-body"><h4>Over-reliance on AI</h4><p>Mitigation: AI as assistive only, human confirmation kept</p></div>
+        <span class="pill pill-gray" style="flex-shrink:0">Low</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="section-label">Privacy-by-design controls</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.75rem;text-align:center">
+      <div style="padding:0.75rem;background:#FFF8F0;border-radius:10px">
+        <div style="font-size:1.2rem;margin-bottom:4px">📍</div>
+        <div style="font-size:11px;font-weight:500">Location visibility</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:85%"></div></div>
+      </div>
+      <div style="padding:0.75rem;background:#E1F5EE;border-radius:10px">
+        <div style="font-size:1.2rem;margin-bottom:4px">📬</div>
+        <div style="font-size:11px;font-weight:500">Contact exposure</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:90%"></div></div>
+      </div>
+      <div style="padding:0.75rem;background:#EEEDFE;border-radius:10px">
+        <div style="font-size:1.2rem;margin-bottom:4px">📸</div>
+        <div style="font-size:11px;font-weight:500">Media handling</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:80%"></div></div>
+      </div>
+      <div style="padding:0.75rem;background:#FAEEDA;border-radius:10px">
+        <div style="font-size:1.2rem;margin-bottom:4px">✅</div>
+        <div style="font-size:11px;font-weight:500">Consent &amp; notices</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:95%"></div></div>
+      </div>
+      <div style="padding:0.75rem;background:#EAF3DE;border-radius:10px">
+        <div style="font-size:1.2rem;margin-bottom:4px">🗑</div>
+        <div style="font-size:11px;font-weight:500">Deletion rights</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Compliance landscape</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div style="padding:1rem;background:#FFF8F0;border-radius:10px;border:0.5px solid rgba(232,101,42,0.2)">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">🇿🇦 POPIA (South Africa)</div>
+        <div style="font-size:12px;color:var(--sap-gray);line-height:1.5">Primary jurisdiction if launched locally. Requires transparency, lawful purpose, data minimisation, user rights handling, and secure processing.</div>
+        <span class="pill pill-orange" style="margin-top:8px;display:inline-block">Primary</span>
+      </div>
+      <div style="padding:1rem;background:#EEEDFE;border-radius:10px;border:0.5px solid rgba(83,74,183,0.2)">
+        <div style="font-size:13px;font-weight:500;margin-bottom:4px">🇪🇺 GDPR-aligned</div>
+        <div style="font-size:12px;color:var(--sap-gray);line-height:1.5">Privacy notices, lawful basis, retention definitions, and rights workflows should be prepared early for any growth into GDPR regions.</div>
+        <span class="pill pill-purple" style="margin-top:8px;display:inline-block">Secondary</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-research" class="pane">
+  <div class="section-label">Research architecture</div>
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="card">
+      <div class="section-label">Research objectives</div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#FFF8F0;border:1.5px solid var(--sap-orange);color:var(--sap-orange)">1</div>
+        <div><div style="font-size:13px;font-weight:500">Primary</div><div style="font-size:12px;color:var(--sap-gray)">Determine whether Spot a Pet addresses a real, high-friction recovery problem</div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;border:1.5px solid var(--sap-teal);color:var(--sap-teal)">2</div>
+        <div><div style="font-size:13px;font-weight:500">Secondary</div><div style="font-size:12px;color:var(--sap-gray)">Define MVP, evidence-backed dashboard narrative, and launch assumptions</div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#EEEDFE;border:1.5px solid var(--sap-purple);color:var(--sap-purple)">3</div>
+        <div><div style="font-size:13px;font-weight:500">Decision</div><div style="font-size:12px;color:var(--sap-gray)">Identify assumptions that must be validated before product design advances</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">Evidence architecture</div>
+      <div class="bar-row"><span class="bar-label">Desk research</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--sap-orange)"></div></div><span class="pill pill-orange" style="font-size:10px">Done</span></div>
+      <div class="bar-row"><span class="bar-label">Competitor scan</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--sap-teal)"></div></div><span class="pill pill-teal" style="font-size:10px">Done</span></div>
+      <div class="bar-row"><span class="bar-label">User insight work</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--sap-purple)"></div></div><span class="pill pill-purple" style="font-size:10px">In progress</span></div>
+      <div class="bar-row"><span class="bar-label">Product testing</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--sap-amber)"></div></div><span class="pill pill-orange" style="font-size:10px">Planned</span></div>
+      <div class="bar-row"><span class="bar-label">Security review</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--sap-teal-light)"></div></div><span class="pill pill-teal" style="font-size:10px">Drafted</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="section-label">Research questions matrix</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem">
+      <div style="padding:1rem;background:#FFF8F0;border-radius:10px;border:0.5px solid rgba(232,101,42,0.15)">
+        <div style="font-size:11px;font-weight:500;color:var(--sap-orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Problem severity</div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.5">How fragmented is current lost-pet recovery behaviour?</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:6px">User stories, process maps, shelter pain points</div>
+      </div>
+      <div style="padding:1rem;background:#E1F5EE;border-radius:10px;border:0.5px solid rgba(15,110,86,0.15)">
+        <div style="font-size:11px;font-weight:500;color:var(--sap-teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">User demand</div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.5">Who experiences the most urgent need?</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:6px">Owner, finder &amp; shelter interview themes</div>
+      </div>
+      <div style="padding:1rem;background:#EEEDFE;border-radius:10px;border:0.5px solid rgba(83,74,183,0.15)">
+        <div style="font-size:11px;font-weight:500;color:var(--sap-purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Product value</div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.5">Which features create immediate utility?</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:6px">Feature prioritisation, desirability ranking</div>
+      </div>
+      <div style="padding:1rem;background:#FAEEDA;border-radius:10px;border:0.5px solid rgba(186,117,23,0.15)">
+        <div style="font-size:11px;font-weight:500;color:var(--sap-amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Market gap</div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.5">What do current alternatives fail to do well?</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:6px">Competitor comparison on trust &amp; local visibility</div>
+      </div>
+      <div style="padding:1rem;background:#EAF3DE;border-radius:10px;border:0.5px solid rgba(59,109,17,0.15)">
+        <div style="font-size:11px;font-weight:500;color:var(--sap-green);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Feasibility</div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.5">Can MVP be delivered without AI at launch?</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:6px">Architecture assumptions, scope reduction</div>
+      </div>
+      <div style="padding:1rem;background:#FCEBEB;border-radius:10px;border:0.5px solid rgba(163,45,45,0.15)">
+        <div style="font-size:11px;font-weight:500;color:var(--sap-red);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Trust &amp; risk</div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.5">What prevents adoption?</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-top:6px">Privacy, moderation, false-report risk</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Research phases</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;text-align:center">
+      <div style="padding:1rem;border-radius:10px;background:#FFF8F0;border:0.5px solid rgba(232,101,42,0.2)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--sap-orange);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1rem;margin:0 auto 8px">1</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Frame</div>
+        <div style="font-size:11px;color:var(--sap-gray);line-height:1.4">Lock charter, hypotheses &amp; success definition</div>
+      </div>
+      <div style="padding:1rem;border-radius:10px;background:#E1F5EE;border:0.5px solid rgba(15,110,86,0.2)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--sap-teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1rem;margin:0 auto 8px">2</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Investigate</div>
+        <div style="font-size:11px;color:var(--sap-gray);line-height:1.4">Gather evidence, map alternatives, capture needs</div>
+      </div>
+      <div style="padding:1rem;border-radius:10px;background:#EEEDFE;border:0.5px solid rgba(83,74,183,0.2)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--sap-purple);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1rem;margin:0 auto 8px">3</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Synthesize</div>
+        <div style="font-size:11px;color:var(--sap-gray);line-height:1.4">Translate findings into MVP, UX &amp; security controls</div>
+      </div>
+      <div style="padding:1rem;border-radius:10px;background:#EAF3DE;border:0.5px solid rgba(59,109,17,0.2)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--sap-green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1rem;margin:0 auto 8px">4</div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Communicate</div>
+        <div style="font-size:11px;color:var(--sap-gray);line-height:1.4">Build dashboard, refine recommendation &amp; rehearse</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-roadmap" class="pane">
+  <div class="section-label">Product roadmap</div>
+  <div class="card" style="margin-bottom:1rem">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-radius:8px;overflow:hidden;border:0.5px solid var(--sap-border)">
+      <div style="padding:1.25rem;background:#FFF8F0;border-right:0.5px solid var(--sap-border)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--sap-orange)"></div>
+          <span style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--sap-orange)">MVP · Launch</span>
+        </div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.7">
+          <div style="margin-bottom:4px">✓ Pet profiles</div>
+          <div style="margin-bottom:4px">✓ Lost-pet reporting</div>
+          <div style="margin-bottom:4px">✓ Sighting reporting</div>
+          <div style="margin-bottom:4px">✓ Map with filters</div>
+          <div style="margin-bottom:4px">✓ Push alerts</div>
+          <div>✓ Moderation &amp; flagging</div>
+        </div>
+      </div>
+      <div style="padding:1.25rem;background:#E1F5EE;border-right:0.5px solid var(--sap-border)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--sap-teal)"></div>
+          <span style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--sap-teal)">Post-launch</span>
+        </div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.7">
+          <div style="margin-bottom:4px">→ Saved searches</div>
+          <div style="margin-bottom:4px">→ Partner portal</div>
+          <div style="margin-bottom:4px">→ Richer status updates</div>
+          <div>→ Report verification flows</div>
+        </div>
+        <div style="font-size:11px;color:var(--sap-teal);margin-top:8px">Useful but not needed to prove core recovery loop</div>
+      </div>
+      <div style="padding:1.25rem;background:#EEEDFE">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--sap-purple)"></div>
+          <span style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--sap-purple)">Growth</span>
+        </div>
+        <div style="font-size:12px;color:var(--sap-dark);line-height:1.7">
+          <div style="margin-bottom:4px">→ AI image similarity</div>
+          <div style="margin-bottom:4px">→ Reputation signals</div>
+          <div style="margin-bottom:4px">→ Analytics platform</div>
+          <div>→ Premium alert options</div>
+        </div>
+        <div style="font-size:11px;color:var(--sap-purple);margin-top:8px">Needs healthy report volume &amp; data foundations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="card">
+      <div class="section-label">Workstreams &amp; ownership</div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#FFF8F0;color:var(--sap-orange)">R</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Problem &amp; market need</div><div style="font-size:11px;color:var(--sap-gray)">Research lead → Problem statement + workflow</div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#E1F5EE;color:var(--sap-teal)">I</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Users &amp; personas</div><div style="font-size:11px;color:var(--sap-gray)">Insights lead → Persona set &amp; journey map</div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#EEEDFE;color:var(--sap-purple)">P</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Product concept</div><div style="font-size:11px;color:var(--sap-gray)">Product lead → MVP feature model &amp; roadmap</div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#FAEEDA;color:var(--sap-amber)">U</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Experience design</div><div style="font-size:11px;color:var(--sap-gray)">UI/UX lead → Wireframe logic &amp; flow narrative</div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#FCEBEB;color:var(--sap-red)">S</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Trust, safety, compliance</div><div style="font-size:11px;color:var(--sap-gray)">Security lead → Risk register &amp; controls</div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-check" style="background:#EAF3DE;color:var(--sap-green)">N</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:500">Dashboard story</div><div style="font-size:11px;color:var(--sap-gray)">Narrative lead → Executive-ready sections</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Decision criteria scorecard</div>
+      <div style="margin-bottom:0.75rem">
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Real problem solved</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-bottom:4px">Users already attempt inefficient workarounds</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:92%"></div></div>
+      </div>
+      <div style="margin-bottom:0.75rem">
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">MVP without AI</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-bottom:4px">Structured reporting, maps &amp; alerts deliver value</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:95%"></div></div>
+      </div>
+      <div style="margin-bottom:0.75rem">
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Trust controls sufficient</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-bottom:4px">Moderation prevents obvious misuse</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:85%"></div></div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:500;margin-bottom:4px">Dashboard communicates clearly</div>
+        <div style="font-size:11px;color:var(--sap-gray);margin-bottom:4px">Non-technical audience grasps concept in minutes</div>
+        <div class="gamify-bar"><div class="gamify-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--sap-dark);border-color:transparent">
+    <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.75rem">Final recommendation</div>
+    <p style="font-size:15px;line-height:1.8;color:rgba(255,255,255,0.85)">Build the concept first as a <span style="color:var(--sap-orange-light);font-weight:500">tightly scoped local pilot</span>. Prioritise clarity, trust, and utility over advanced features. <span style="color:var(--sap-teal-light);font-weight:500">AI can strengthen the product later</span>, but the concept succeeds or fails on whether people can report, discover, and act on cases quickly and confidently.</p>
+    <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap">
+      <span style="background:rgba(232,101,42,0.2);color:var(--sap-orange-light);font-size:11px;padding:4px 12px;border-radius:20px">Privacy-by-default</span>
+      <span style="background:rgba(93,202,165,0.15);color:var(--sap-teal-light);font-size:11px;padding:4px 12px;border-radius:20px">Least-necessary data</span>
+      <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);font-size:11px;padding:4px 12px;border-radius:20px">Human-in-the-loop AI</span>
+      <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.6);font-size:11px;padding:4px 12px;border-radius:20px">Trust as core product</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPane(id){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pane-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
